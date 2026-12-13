@@ -1,6 +1,4 @@
 node_modules/
-www/css/app.css
-www/js/chart.umd.js
 android/build/
 android/app/build/
 android/.gradle/
