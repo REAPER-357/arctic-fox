@@ -1,0 +1,1 @@
+arctic-fox (Arctic Fox Financial): cd arctic-fox && npm install && npm run android:sync

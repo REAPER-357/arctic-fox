@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Arctic Fox</string>
+    <string name="title_activity_main">Arctic Fox</string>
+    <string name="package_name">com.reaper357.arcticfox</string>
+    <string name="custom_url_scheme">com.reaper357.arcticfox</string>
+</resources>

@@ -1,0 +1,14 @@
+{
+  "appId": "com.reaper357.arcticfox",
+  "appName": "Arctic Fox",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
