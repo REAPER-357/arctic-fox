@@ -51,6 +51,8 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-ta
 .hidden{display:none!important}
 .chartbox{position:relative;width:100%;height:210px}
 #toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:90;max-width:90vw;text-align:center;font-size:12px;font-weight:600;padding:9px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--bd);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#splash{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .35s}
+#splash.out{opacity:0;pointer-events:none}
 #lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
 input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 </style>
@@ -94,11 +96,7 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 
 <header class="hdr flex items-center justify-between">
   <div class="flex items-center gap-3">
-    <svg width="36" height="36" viewBox="28 30 52 56" aria-label="Arctic Fox logo">
-      <path fill="#10b981" d="M30,34 L40,48 L54,45 L68,48 L78,34 L80,56 C80,70 68,80 54,84 C40,80 28,70 28,56 Z"/>
-      <path fill="#f8fafc" d="M38,56 C44,54 50,58 54,66 C58,58 64,54 70,56 C68,68 62,76 54,80 C46,76 40,68 38,56 Z"/>
-      <path fill="#000" d="M51,72 L57,72 L54,76 Z M43,58 L48,59.5 L47,62 L42.5,60.5 Z M65,58 L60,59.5 L61,62 L65.5,60.5 Z"/>
-    </svg>
+    <img src="small-icon.png" alt="Arctic Fox" width="36" height="36" class="fox-img" data-size="36" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--bd)">
     <div>
       <h1 id="appTitle" class="acc font-bold tracking-tight leading-none" style="font-size:16px">ARCTIC FOX</h1>
       <p class="mut font-medium" style="font-size:10px">Financial</p>
@@ -377,6 +375,7 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 <div id="modal" class="mwrap hidden"><div id="modalBody" class="modal"></div></div>
 <div id="askWrap" class="mwrap hidden" style="z-index:70"></div>
 <div id="lock" class="hidden"></div>
+<div id="splash"><img src="icon.png" alt="Arctic Fox Financial" class="fox-img" data-size="160" style="width:160px;height:160px;border-radius:28px;object-fit:cover"><h1 class="acc font-bold mt-4" style="font-size:20px;letter-spacing:.08em">ARCTIC FOX</h1><p class="mut" style="font-size:12px">Financial</p></div>
 
 <script>
 'use strict';
@@ -1224,6 +1223,7 @@ function openSettings() {
   const s = S.settings;
   const sw = ['#10b981', '#ef4444', '#3b82f6', '#a855f7', '#f59e0b', '#ec4899'].map(c => `<button aria-label="Accent ${c}" data-accent="${c}" style="width:28px;height:28px;border-radius:99px;background:${c};border:${s.accent === c ? '3px solid var(--fg)' : '2px solid transparent'}"></button>`).join('');
   openModal(`<div class="flex items-center justify-between mb-3"><h3 class="h2" style="font-size:16px">Settings</h3><button class="ibtn" data-close aria-label="Close">${ic('x', 'w-5 h-5')}</button></div>
+    <div class="text-center mb-3"><img src="icon.png" alt="Arctic Fox Financial" class="fox-img" data-size="128" style="width:128px;height:128px;margin:0 auto;border-radius:24px;object-fit:cover;border:2px solid var(--bd)"><div class="acc font-bold mt-2" style="font-size:15px">Arctic Fox Financial</div></div>
     <div class="space-y-3">
       <div class="sub space-y-2"><b class="text-xs">Money</b>
         <div class="grid grid-cols-3 gap-2"><div><label class="lbl">Symbol</label><input id="sCur" class="inp" maxlength="4" value="${esc(s.cur)}"></div><div><label class="lbl">Power /kWh</label><input id="sPow" class="inp" type="number" inputmode="decimal" step="any" value="${s.power}"></div><div><label class="lbl">Water /m³</label><input id="sWat" class="inp" type="number" inputmode="decimal" step="any" value="${s.water}"></div></div>
@@ -1302,6 +1302,17 @@ window.addEventListener('DOMContentLoaded', () => {
   purgeBin(); autoRollover(); save();
   showLock(); refresh(); fetchRates(false);
 });
+</script>
+<script>
+/* Use the user's own small-icon.png / icon.png; if a file is missing, draw the built-in fox so nothing is ever blank offline. */
+(function(){
+  var FOX='<svg viewBox="28 30 52 56" width="SZ" height="SZ" style="border-radius:22%;background:#000"><path fill="#10b981" d="M30,34 L40,48 L54,45 L68,48 L78,34 L80,56 C80,70 68,80 54,84 C40,80 28,70 28,56 Z"/><path fill="#f8fafc" d="M38,56 C44,54 50,58 54,66 C58,58 64,54 70,56 C68,68 62,76 54,80 C46,76 40,68 38,56 Z"/><path fill="#000" d="M51,72 L57,72 L54,76 Z M43,58 L48,59.5 L47,62 L42.5,60.5 Z M65,58 L60,59.5 L61,62 L65.5,60.5 Z"/></svg>';
+  window.foxFallback=function(img){var d=document.createElement('span');d.innerHTML=FOX.replace(/SZ/g,img.dataset.size||'48');d.style.display='inline-block';if(img.style.margin)d.style.margin=img.style.margin;if(img.parentNode)img.parentNode.replaceChild(d,img);};
+  document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('fox-img'))window.foxFallback(t);},true);
+  function chk(){Array.prototype.slice.call(document.querySelectorAll('img.fox-img')).forEach(function(i){if(i.complete&&i.naturalWidth===0)window.foxFallback(i);});}
+  chk();window.addEventListener('DOMContentLoaded',chk);
+  window.addEventListener('load',function(){chk();setTimeout(function(){var s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(function(){s.remove();},400);}},700);});
+})();
 </script>
 </body>
 </html>
